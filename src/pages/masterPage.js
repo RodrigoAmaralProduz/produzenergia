@@ -1,10 +1,12 @@
-// API Reference: https://www.wix.com/velo/reference/api-overview/introduction
-// “Hello, World!” Example: https://learn-code.wix.com/en/article/hello-world
+// Menu do topo (html10): fora da página inicial, leva o visitante à seção escolhida na página inicial.
+import wixLocation from 'wix-location';
 
 $w.onReady(function () {
-    // Write your JavaScript here
-
-    // To select an element by ID use: $w('#elementID')
-
-    // Click 'Preview' to run your code
+    $w('#html10').onMessage((event) => {
+        const go = event.data && event.data.produzGo;
+        if (!go) return;
+        const p = wixLocation.path;
+        const inicio = !p.length || p[0] === '' || p[0] === 'novo-site';
+        if (!inicio) wixLocation.to('/?s=' + go);
+    });
 });
