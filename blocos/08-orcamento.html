@@ -353,7 +353,7 @@ body>nav.ticker{min-height:100vh;box-sizing:border-box}
    <h2>Fale com um especialista</h2>
    <p class="lead">Envie seus dados e, se possível, uma foto da conta de luz pelo WhatsApp. Respondemos com um estudo sem compromisso.</p>
    <dl>
-    <dt>Minas Gerais</dt><dd><a href="https://wa.me/553536463938">(35) 3646-3938 (telefone e WhatsApp)</a> · <a href="tel:+5535997413938">(35) 99741-3938</a></dd>
+    <dt>Minas Gerais</dt><dd><a href="https://wa.me/5535997373767">(35) 99737-3767 (WhatsApp)</a> · <a href="tel:+553536463938">(35) 3646-3938</a> · <a href="tel:+5535997413938">(35) 99741-3938</a></dd>
     <dt>São Paulo</dt><dd><a href="tel:+5511983803767">(11) 98380-3767</a></dd>
     <dt>E-mail</dt><dd><a href="mailto:comercial@produzenergia.com">comercial@produzenergia.com</a></dd>
     <dt>Endereço</dt><dd>Rua São Pedro, 177, Centro, Pouso Alegre (MG), 37550-047</dd>
@@ -635,7 +635,7 @@ $('cvform').addEventListener('submit',e=>{e.preventDefault();const err=$('cverr'
  for(const [c,id] of bad)$(id).setAttribute('aria-invalid',c?'true':'false');
  const f=bad.find(x=>x[0]);if(f){err.textContent=f[2];(f[1]==='cvfile'?$('cvfile'):$(f[1])).focus();return;}
  const msg=`Olá, Produz Energia! Quero trabalhar com vocês.\nNome: ${n}\nTelefone: ${$('cvtel').value}\nÁrea pretendida: ${a}\nCurrículo: ${cvFile.name} (vou anexar nesta conversa)`;
- const wa='https://wa.me/553536463938?text='+encodeURIComponent(msg);
+ const wa='https://wa.me/5535997373767?text='+encodeURIComponent(msg);
  const ok=$('cvok');ok.style.display='block';ok.textContent='';
  const h=document.createElement('p');h.style.margin='0 0 8px';h.innerHTML='<strong>Quase lá!</strong> Para concluir, envie a mensagem e o currículo pelo WhatsApp:';
  const ol=document.createElement('ol');ol.style.margin='0 0 8px';ol.style.paddingLeft='20px';
@@ -696,7 +696,7 @@ $('frm').addEventListener('click',()=>{fFile=null;$('ffile').value='';$('fok').h
 $('form').addEventListener('submit',e=>{e.preventDefault();const n=$('nome').value.trim();if(!n){$('nome').focus();$('nome').setAttribute('aria-invalid','true');return;}
  $('nome').setAttribute('aria-invalid','false');
  const sv=$('servico');const t=`Olá, Produz Energia! Sou ${n}${$('cidade').value?' de '+$('cidade').value:''}.\nSegmento: ${$('seg').value}\nConta média: ${$('conta').value?'R$ '+$('conta').value:'não informada'}\nInteresse: ${sv.options[sv.selectedIndex].text}\n${$('msg').value}${fFile?'\nFatura: '+fFile.name+' (vou anexar nesta conversa)':''}`;
- const url='https://wa.me/553536463938?text='+encodeURIComponent(t);
+ const url='https://wa.me/5535997373767?text='+encodeURIComponent(t);
  const ok=$('ok');ok.style.display='block';ok.textContent='';
  const p1=document.createElement('p');p1.style.margin='0 0 6px';p1.innerHTML='<strong>Mensagem pronta.</strong>';
  const ol=document.createElement('ol');ol.style.margin='0 0 6px';ol.style.paddingLeft='20px';
