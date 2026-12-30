@@ -22,6 +22,12 @@ $w.onReady(function () {
         const go = event.data && event.data.produzGo;
         if (go) ir(go);
     });
+    // Tarja de serviços (html1): clicar num serviço rola até Serviços e destaca o cartão.
+    $w('#html1').onMessage((event) => {
+        const d = event.data || {};
+        if (d.produzGo) ir(d.produzGo);
+        if (d.svc) setTimeout(() => $w('#html6').postMessage({ svc: d.svc }), 400);
+    });
     const s = wixLocation.query.s;
     if (s) setTimeout(() => ir(s), 800);
 });
