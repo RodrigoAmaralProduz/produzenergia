@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="site.css?v=292b71a9">
+<link rel="stylesheet" href="site.css?v=cf9dc9e0">
 <style id="fill">html,body{height:100%}body>section.band{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}body>section.band>.wrap{width:100%}</style></head>
 <body>
 <section class="band cons" id="consultoria">
@@ -18,7 +18,7 @@
    <div class="rv">
     <h2>Pague menos ENERGIA antes mesmo de INVESTIR</h2>
     <p class="lead" style="color:#c9d5e6">Nossos engenheiros analisam suas contas, seu contrato com a distribuidora e seu perfil de uso para encontrar cobranças evitáveis e indicar a solução com melhor retorno. Muitas economias vêm só de ajustes no contrato e na tarifa.</p>
-    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button type="button" class="btn btn-sun" id="consgo">Quero um diagnóstico da minha conta</button></div>
+    <div class="cta" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button type="button" class="btn btn-sun" id="consgo">Quero um diagnóstico da minha conta</button><button type="button" class="btn btn-ghost" id="simgo" style="color:#fff;border:1.5px solid #ffffff66;background:transparent">Simule sua economia</button></div>
    </div>
    <ol class="cflow rv" aria-label="Como funciona a consultoria">
     <li><b>Coleta</b><span>Você envia as últimas 12 contas de energia e, se tiver, o contrato com a distribuidora.</span></li>
@@ -46,7 +46,7 @@
  </div>
 </section>
 <div id="contato" hidden><input id="nome"><input id="cidade"><input id="conta"><select id="seg"><option>Residência</option><option>Comércio</option><option>Agronegócio</option><option>Indústria</option></select><select id="servico"></select><textarea id="msg"></textarea></div>
-<script src="site.js?v=032ee8fd"></script>
+<script src="site.js?v=cf9dc9e0"></script>
 <script>
 (function(){
  var WA='https://wa.me/5535997373767?text=';
@@ -58,6 +58,7 @@
   window.open(WA+encodeURIComponent(t),'_blank');
   document.getElementById('msg').value='';document.getElementById('conta').value='';
  }
+ var sg0=document.getElementById('simgo');if(sg0)sg0.addEventListener('click',function(){try{parent.postMessage({produzGo:'simulador'},'*')}catch(x){}});
  var ct=document.getElementById('contato'); if(ct) ct.scrollIntoView=send;
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#contato')setTimeout(send,0);},true);
 })();
