@@ -7,9 +7,8 @@
 <title>Produz Energia · Catálogo de serviços</title>
 <base target="_blank">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="site.css?v=cf9dc9e0">
+<style>body{visibility:hidden}</style>
 <style id="fill">html,body{height:100%}body>section.band{min-height:100vh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}body>section.band>.wrap{width:100%}</style></head>
 <body>
 <style>#grid{display:grid;grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(340px,86%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;align-items:stretch}#grid .svc{scroll-snap-align:start}#grid .svc.feat{grid-column:auto}</style><section class="band" id="servicos">
@@ -21,11 +20,11 @@
  </div>
 </section>
 <div id="contato" hidden><input id="nome"><input id="cidade"><input id="conta"><select id="seg"><option>Residência</option><option>Comércio</option><option>Agronegócio</option><option>Indústria</option></select><select id="servico"></select><textarea id="msg"></textarea></div>
-<script src="site.js?v=cf9dc9e0"></script>
-<script>
+
+<script type="text/later">
 ;(function(){var g=document.getElementById('grid');function st(d){var c=g.querySelector('.svc');g.scrollBy({left:d*(c?c.offsetWidth+18:300),behavior:'smooth'});}document.getElementById('sprev').onclick=function(){st(-1)};document.getElementById('snext').onclick=function(){st(1)};document.getElementById('filters').addEventListener('click',function(){setTimeout(function(){g.scrollLeft=0},0)});})();
 </script>
-<script>
+<script type="text/later">
 (function(){
  var WA='https://wa.me/5535997373767?text=';
  function send(){
@@ -39,6 +38,21 @@
  var ct=document.getElementById('contato'); if(ct) ct.scrollIntoView=send;
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;e.preventDefault();if(a.getAttribute('href')==='#contato')setTimeout(send,0);},true);
 })();
+</script>
+<script>
+(function(){var d=document,w=window,done=0,q=[];
+w.addEventListener('message',function(e){if(!done&&e.data&&e.data.svc)q.push(e.data)});
+function add(t,a){var e=d.createElement(t);for(var k in a)e[k]=a[k];d.head.appendChild(e);return e}
+function go(){if(done)return;done=1;
+add('link',{rel:'stylesheet',href:'https://fonts.googleapis.com/css2?family=Outfit:wght@500;700;800&family=Inter:wght@400;500;600&display=swap'});
+var c=add('link',{rel:'stylesheet',href:'site.css?v=cf9dc9e0'});
+c.onload=function(){d.body.style.visibility='visible'};
+var s=d.createElement('script');s.src='site.js?v=cf9dc9e0';s.onload=function(){
+[].forEach.call(d.querySelectorAll('script[type="text/later"]'),function(o){var n=d.createElement('script');n.text=o.text;d.body.appendChild(n)});
+q.forEach(function(m){w.postMessage(m,'*')});};d.body.appendChild(s);}
+if(!('IntersectionObserver' in w))return go();
+var io=new IntersectionObserver(function(en){if(en[0].isIntersecting){io.disconnect();go()}},{rootMargin:'900px 0px'});
+io.observe(d.documentElement);setTimeout(go,8000);})();
 </script>
 </body>
 </html>
