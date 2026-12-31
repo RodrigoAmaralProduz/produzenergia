@@ -28,6 +28,11 @@ $w.onReady(function () {
         if (d.produzGo) ir(d.produzGo);
         if (d.svc) setTimeout(() => $w('#html6').postMessage({ svc: d.svc }), 400);
     });
+    // Consultoria (html3): botão "Simule sua economia" rola até o simulador.
+    $w('#html3').onMessage((event) => {
+        const d = event.data || {};
+        if (d.produzGo) ir(d.produzGo);
+    });
     const s = wixLocation.query.s;
     if (s) setTimeout(() => ir(s), 800);
 });
